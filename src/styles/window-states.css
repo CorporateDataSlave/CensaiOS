@@ -1,0 +1,65 @@
+/*
+ * The two screens the shared frame shows in place of a window's own content
+ * (WindowSuspenseFallback.jsx, WindowLazyErrorBoundary.jsx): "Opening <name>"
+ * while its code arrives, and "<name> stopped working" when it crashes. Both
+ * stand on the shared empty state (.hb-empty in depth.css).
+ */
+
+.hb-win-state {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  color: var(--ink-soft);
+}
+
+/* A slow, quiet ring in the look's accent; still when motion is turned down. */
+.hb-win-spinner {
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-bottom: var(--space-1);
+  border: 2px solid var(--hairline);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-full);
+  animation: hb-win-spin 900ms linear infinite;
+}
+@keyframes hb-win-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hb-win-spinner { animation: none; border-right-color: var(--accent); }
+}
+
+.hb-win-state-icon { color: var(--warning-text, var(--warning)); }
+
+.hb-win-state-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5, var(--space-2));
+  padding: var(--space-1-5, var(--space-2)) var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-contrast, var(--on-fill));
+  font: 600 var(--text-sm) / 1.2 var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--elevation-1);
+  transition: box-shadow var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+.hb-win-state-btn[data-quiet] { border-color: var(--hairline); background: var(--layer-panel); color: var(--ink); }
+.hb-win-state-btn:hover { box-shadow: inset 0 0 0 100vmax var(--win-hover-veil), var(--elevation-1); }
+.hb-win-state-btn:active { transform: scale(var(--press-scale)); }
+.hb-win-state-btn:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+
+.hb-win-state-details {
+  width: 100%;
+  margin-top: var(--space-2);
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  text-align: left;
+}
+.hb-win-state-details summary {
+  width: max-content;
+  margin: 0 auto var(--space-2);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.hb-win-state-details summary:hover { color: var(--ink-soft); }

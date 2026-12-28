@@ -1,0 +1,7 @@
+services:
+  homebase:
+    image: ghcr.io/corporatedataslave/censaios:latest
+    pull_policy: always
+  runner:
+    image: ghcr.io/corporatedataslave/censaios:latest
+    pull_policy: always

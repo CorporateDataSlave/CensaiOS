@@ -1,0 +1,71 @@
+/* Censai icons: top bar port of _prototypes/censai-icons/index.html.
+   Lives next to CensaiIcons.jsx in src/components/topbar/.
+   Every icon is inline SVG on purpose: CSS animations do not reach <use> copies.
+   Hover target = any ancestor with .ci-hov (the button), so the whole button triggers it. */
+
+:root { --ci-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+svg.ci { overflow: visible; display: block; }
+.ci .ci-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ci .ci-stroke * { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Share: shapes hop out, links fade ---------- */
+.ci-hov:is(:hover, :focus-visible) .ci-share .ci-ln { animation: ci-fadeLink .9s ease both; }
+.ci-hov:is(:hover, :focus-visible) .ci-share .ci-ci { animation: ci-hop .55s var(--ci-spring) both; }
+.ci-hov:is(:hover, :focus-visible) .ci-share .ci-tr { animation: ci-hop .55s var(--ci-spring) .1s both; }
+.ci-hov:is(:hover, :focus-visible) .ci-share .ci-sq { animation: ci-hopOut .6s var(--ci-spring) .2s both; }
+@keyframes ci-hop    { 45% { transform: translateY(-2.4px) scale(1.08); } }
+@keyframes ci-hopOut { 45% { transform: translate(1.6px, -1.8px) rotate(12deg); } }
+@keyframes ci-fadeLink { 0%, 100% { opacity: 1; } 30%, 70% { opacity: .25; } }
+
+/* ---------- Pen: squiggle redraws, marker wiggles ---------- */
+.ci-pen .ci-squiggle { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ci-pen .ci-marker { transform-box: view-box; transform-origin: 10.7px 13.6px; }
+.ci-hov:is(:hover, :focus-visible) .ci-pen .ci-squiggle { animation: ci-draw .8s cubic-bezier(.5,0,.3,1) both; }
+.ci-hov:is(:hover, :focus-visible) .ci-pen .ci-marker   { animation: ci-wiggle .8s ease-in-out both; }
+@keyframes ci-draw { from { stroke-dashoffset: 1; } }
+@keyframes ci-wiggle {
+  0%   { transform: translate(-6px, 2px); }
+  20%  { transform: translate(-4.5px, 1.6px) rotate(-9deg); }
+  40%  { transform: translate(-3px, 1px) rotate(7deg); }
+  60%  { transform: translate(-1.6px, .5px) rotate(-6deg); }
+  80%  { transform: translate(-.5px, 0) rotate(4deg); }
+  100% { transform: none; }
+}
+
+/* ---------- More: pop, pop, pop ---------- */
+.ci-more circle { fill: currentColor; fill-opacity: 0; }
+.ci-hov:is(:hover, :focus-visible) .ci-more circle { animation: ci-pop .45s var(--ci-spring) both; }
+.ci-hov:is(:hover, :focus-visible) .ci-more circle:nth-child(2) { animation-delay: .1s; }
+.ci-hov:is(:hover, :focus-visible) .ci-more circle:nth-child(3) { animation-delay: .2s; }
+@keyframes ci-pop {
+  0%   { transform: scale(1);    fill-opacity: 0; }
+  40%  { transform: scale(1.55); fill-opacity: .9; }
+  100% { transform: scale(1);    fill-opacity: 0; }
+}
+
+/* ---------- Live: state drives the LED ----------
+   ok    = steady light (calm, the normal state)
+   busy  = pulse (something is happening right now)
+   error = pulse in danger color (needs you)
+   idle  = no data yet, LED dim, no glow                                      */
+.ci-live .ci-led  { fill: currentColor; stroke: none; }
+.ci-live .ci-glow { fill: currentColor; stroke: none; opacity: 0; transition: opacity .4s; }
+.ci-live .ci-halo,
+.ci-live .ci-ping { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0; }
+.ci-live--ok    .ci-glow { opacity: .3; }
+.ci-live--busy  .ci-halo,
+.ci-live--error .ci-halo { animation: ci-halo 2.4s ease-out infinite; }
+.ci-live--busy  .ci-led,
+.ci-live--error .ci-led  { animation: ci-breathe 2.4s ease-in-out infinite; }
+.ci-live--error .ci-ledgroup { color: var(--danger); }
+.ci-live--idle  .ci-led  { opacity: .35; }
+.ci-hov:is(:hover, :focus-visible) .ci-live .ci-ping { animation: ci-halo .7s ease-out both; }
+.ci-hov:is(:hover, :focus-visible) .ci-live .ci-bar  { animation: ci-nudge .35s var(--ci-spring); }
+@keyframes ci-halo    { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes ci-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ci-nudge   { 50% { transform: scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ci *, .ci-hov .ci * { animation: none !important; transition: none !important; }
+}

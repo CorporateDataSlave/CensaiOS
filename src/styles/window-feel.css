@@ -1,0 +1,74 @@
+/*
+ * How the controls inside every window feel (docs/ui-yardstick.md: "Things
+ * answer the pointer", "Calm motion", "Few surfaces, in order"). It reaches
+ * every window body at once through [data-win-body] (WindowFrame.jsx), and it
+ * leaves the shared header alone (window-chrome.css owns that).
+ *
+ * Every rule is wrapped in :where(), so it weighs nothing: any rule a module
+ * writes, and any inline style, wins. These rules only fill in what a module
+ * left to the browser, which today means a grey system button, a grey system
+ * field, a button that does not change when pointed at, or a blue focus ring.
+ * A module that wants none of it puts data-own-feel on a wrapper.
+ */
+
+/* Calm motion: colours and shadows ease in and out instead of snapping. */
+:where([data-win-body]) :where(button, [role="button"], [role="tab"], a[href], input, select, textarea, summary):where(:not([data-own-feel] *)) {
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* A button answers the pointer: a breath of ink laid over whatever it is
+   painted with (an inset shadow sits above the background and below the
+   words), so an amber button, a card and a bare icon all answer the same
+   way. Pressing deepens it. */
+:where([data-win-body]) :where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):where(:not(:disabled, [aria-disabled="true"], [data-own-feel] *)):where(:hover) {
+  box-shadow: inset 0 0 0 100vmax var(--win-hover-veil);
+}
+:where([data-win-body]) :where(button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):where(:not(:disabled, [aria-disabled="true"], [data-own-feel] *)):where(:active) {
+  box-shadow: inset 0 0 0 100vmax var(--win-press-veil);
+}
+
+/* The keyboard's place shows in the look's one accent, not the browser's blue.
+   A field gets it only where its module set no focus look of its own. A
+   button, tab or link always gets it, even through an inline "all: unset"
+   (about 250 buttons are written that way, which also wipes the browser's
+   own ring): a button only shows this ring when reached from the keyboard. */
+:where([data-win-body]) :where(input, select, textarea):where(:focus-visible) {
+  outline: 2px solid var(--accent-line);
+  outline-offset: 1px;
+}
+:where([data-win-body]) :where(button, [role="button"], [role="tab"], a[href], summary):where(:focus-visible:not([data-own-feel] *)) {
+  outline: 2px solid var(--accent-line) !important;
+  outline-offset: 1px !important;
+}
+
+/* A field nobody styled sinks into the window as a well (black glass on dark)
+   instead of the browser's grey box. */
+:where([data-win-body]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"], [type="image"], [type="button"], [type="submit"], [type="reset"]), textarea, select):where(:not([data-own-feel] *)) {
+  background-color: var(--layer-well);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+:where([data-win-body]) :where(input, textarea, select):where(:not([data-own-feel] *)):where(:hover:not(:focus, :disabled)) {
+  border-color: var(--hairline-strong);
+}
+
+/* A button nobody styled stands a step above the window as a small panel
+   instead of the browser's grey slab. */
+:where([data-win-body]) :where(button, input[type="button"], input[type="submit"], input[type="reset"]):where(:not([data-own-feel] *)) {
+  background-color: var(--layer-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+:where([data-win-body]) :where(button, input, select, textarea):where(:disabled:not([data-own-feel] *)) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:where([data-win-body]) {
+  --win-hover-veil: color-mix(in oklab, var(--ink) 7%, transparent);
+  --win-press-veil: color-mix(in oklab, var(--ink) 12%, transparent);
+}
