@@ -13,47 +13,47 @@ and each Sunday that list becomes the next numbered stable release.
 The Releases page of this repository has each release's notes and container
 tags.
 
-## 0.10.0 (2026-12-03)
+## Unreleased: in the nightly builds, not in a stable release yet
 
 ### New
 
-- Build modules live in their window, like Stitch
-- Error tracking, off-box logs, uptime pings and an optional separate worker process
-- Add menu rows become cards, and a turning hexagon ring around the mark
-- An open Homebase page asks the server 8 times a second for family replies; make it one request for all agents
-- Pinned chat: the header says "Censai" while another family member's thread is open
-- N8n window: say why a sign-in will not hold in the frame and offer "Open in a new tab"
-- Tests: first render tests for five untested windows (Appearance, Idea, Image, Toolchain Settings, Policy Dashboard)
-- The agent chat follows the owner's sketch: step dots, an info card, quiet knowledge
-- An agent can open the pull request for a branch it wrote
-- The top bar uses the Censai icons and a More menu
-- Sketchpad reads your handwriting into typed text
-- The merge-bot can run while Homebase is stopped
-- A catch-up asks GitHub about coding jobs a delivery missed
-- A coding job is followed through checks, review and merge until it is proven done
+- Build modules live in their window, like Stitch (Dec 1)
+- Error tracking, off-box logs, uptime pings and an optional separate worker process (Dec 1)
+- Add menu rows become cards, and a turning hexagon ring around the mark (Nov 30)
+- An open Homebase page asks the server 8 times a second for family replies; make it one request for all agents (Nov 29)
+- Pinned chat: the header says "Censai" while another family member's thread is open (Nov 28)
+- N8n window: say why a sign-in will not hold in the frame and offer "Open in a new tab" (Nov 28)
+- Tests: first render tests for five untested windows (Appearance, Idea, Image, Toolchain Settings, Policy Dashboard) (Nov 28)
+- The agent chat follows the owner's sketch: step dots, an info card, quiet knowledge (Nov 28)
+- An agent can open the pull request for a branch it wrote (Nov 26)
+- The top bar uses the Censai icons and a More menu (Nov 26)
+- Sketchpad reads your handwriting into typed text (Nov 24)
+- The merge-bot can run while Homebase is stopped (Nov 22)
+- A catch-up asks GitHub about coding jobs a delivery missed (Nov 22)
+- A coding job is followed through checks, review and merge until it is proven done (Nov 22)
 
 ### Fixed
 
-- Update ws and cross-spawn so the public release can ship again
-- Close the hosted security check's seven holes (launch blocker F)
-- Every account gets its own neutral Censai; the owner's own Censai stays on the owner's account
-- Every window's buttons answer the pointer, and a window that is opening or broken says so with a way out
-- Family mail between agents ends by itself
-- The Docker image carries an npm without its known security holes
-- Yor PDF draws its page when node_modules is a link to another checkout
-- The dependency tools read only a project the agent may use
-- The last two built-in examples use made-up words
-- The merge desk says whether a pull request was reviewed
-- The test team looks for the Files window by its new name, File Tree
-- The Files window says File Tree once, without repeating its folder
-- Censai's board chat shows live job cards like the corner chat
-- An agent woken by a message gets 40 steps and ends with a summary
-- An agent's reply no longer wakes the sender unless it asks for something
-- An agent asked to build something in chat keeps going until it is done
+- Update ws and cross-spawn so the public release can ship again (Dec 3)
+- Close the hosted security check's seven holes (launch blocker F) (Dec 1)
+- Every account gets its own neutral Censai; the owner's own Censai stays on the owner's account (Dec 1)
+- Every window's buttons answer the pointer, and a window that is opening or broken says so with a way out (Dec 1)
+- Family mail between agents ends by itself (Nov 28)
+- The Docker image carries an npm without its known security holes (Nov 28)
+- Yor PDF draws its page when node_modules is a link to another checkout (Nov 27)
+- The dependency tools read only a project the agent may use (Nov 27)
+- The last two built-in examples use made-up words (Nov 26)
+- The merge desk says whether a pull request was reviewed (Nov 26)
+- The test team looks for the Files window by its new name, File Tree (Nov 26)
+- The Files window says File Tree once, without repeating its folder (Nov 26)
+- Censai's board chat shows live job cards like the corner chat (Nov 26)
+- An agent woken by a message gets 40 steps and ends with a summary (Nov 26)
+- An agent's reply no longer wakes the sender unless it asks for something (Nov 26)
+- An agent asked to build something in chat keeps going until it is done (Nov 23)
 
 ### Behind the scenes
 
-- The open-source nightly publishes again, and a pull request that would stop it fails its own CI
+- The open-source nightly publishes again, and a pull request that would stop it fails its own CI (Nov 28)
 
 ## 0.9.0 (2026-11-22)
 
